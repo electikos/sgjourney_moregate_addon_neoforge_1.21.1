@@ -104,10 +104,10 @@
       }
     }
   },
-  "idle_symbols": {
+  "symbols": {
     "engage_encoded_symbols": true,
     "engage_symbols_on_incoming": false,
-    "symbols": {"color":
+    "idle_symbols": {"color":
       {
         "alpha": 1,
         "red": 0.07843137254902,
