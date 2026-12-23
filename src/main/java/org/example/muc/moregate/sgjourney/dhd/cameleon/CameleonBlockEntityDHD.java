@@ -1,9 +1,11 @@
 package org.example.muc.moregate.sgjourney.dhd.cameleon;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
+import net.povstalec.sgjourney.common.block_entities.dhd.AbstractDHDEntity;
 import net.povstalec.sgjourney.common.sgjourney.dhd.SGJourneyBlockEntityDHD;
 import org.example.muc.moregate.blockEntity.CameleonDHDBlockEntity;
 import org.jetbrains.annotations.Nullable;

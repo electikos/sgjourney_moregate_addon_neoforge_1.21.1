@@ -15,8 +15,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.povstalec.sgjourney.common.block_entities.StructureGenEntity;
 import net.povstalec.sgjourney.common.block_entities.dhd.AbstractDHDEntity;
@@ -90,8 +90,7 @@ public class CameleonDHDBlockEntity extends CrystalDHDEntity<CameleonBlockEntity
     public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries)
     {
         CompoundTag tag = packet.getTag();
-        if(tag != null)
-            handleUpdateTag(tag, registries);
+        if(tag != null) handleUpdateTag(tag, registries);
     }
     @Override
     public void onLoad() {
@@ -151,6 +150,7 @@ public class CameleonDHDBlockEntity extends CrystalDHDEntity<CameleonBlockEntity
     public long getEnergyCapacity() {
         return SyncedConfig.classic_dhd_energy_buffer_capacity.get();
     }
+
     private void update() throws IOException {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();

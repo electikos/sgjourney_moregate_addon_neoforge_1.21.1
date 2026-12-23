@@ -40,6 +40,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.povstalec.sgjourney.api.dhd.DHD;
 import net.povstalec.sgjourney.common.init.TabInit;
 import net.povstalec.sgjourney.common.init.TransporterInit;
 import org.example.muc.moregate.block.ModBlocks;
@@ -217,6 +218,13 @@ public class Moregate {
     public void onRegisterCapabilities(RegisterCapabilitiesEvent event){
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.CAMELEON_DHD_BE.get(), (blockEntity, direction) -> blockEntity.getEnergyHandler(direction));
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.CAMELEON_TRANSPORT_RING_BE.get(), (blockEntity, direction) -> blockEntity.getEnergyHandler(direction));
+
+        event.registerBlockEntity(
+                DHD.DHD_CAPABILITY_BLOCK,
+                ModBlockEntities.CAMELEON_DHD_BE.get(),
+                (blockEntity, direction) -> blockEntity.getDHD()
+        );
+
     }
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
