@@ -27,10 +27,6 @@ public class CameleonTransportRingBlockEntity extends AbstractTransportRingsEnti
     }
     private TransportRingVariant variant;
 
-    @Override
-    protected Component getDefaultName() {
-        return Component.translatable("block.moregate.cameleon_transport_ring");
-    }
 
     @Override
     public long getEnergyCapacity() {

@@ -32,14 +32,17 @@ import net.povstalec.sgjourney.common.items.NaquadahFuelRodItem;
 import net.povstalec.sgjourney.common.misc.CoordinateHelper;
 import net.povstalec.sgjourney.common.sgjourney.PointOfOrigin;
 import net.povstalec.sgjourney.common.sgjourney.Symbols;
+import net.povstalec.sgjourney.common.sgjourney.dhd.SGJourneyBlockEntityDHD;
 import org.example.muc.moregate.DHDVariant;
 import org.example.muc.moregate.block.ModBlocks;
 import org.example.muc.moregate.component.ModDataComponent;
+import org.example.muc.moregate.sgjourney.dhd.cameleon.CameleonBlockEntityDHD;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 
-public class CameleonDHDBlockEntity extends CrystalDHDEntity {
+public class CameleonDHDBlockEntity extends CrystalDHDEntity<CameleonBlockEntityDHD> {
     public CameleonDHDBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CAMELEON_DHD_BE.get(), pos, state);
     }
@@ -105,16 +108,6 @@ public class CameleonDHDBlockEntity extends CrystalDHDEntity {
 
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, AbstractDHDEntity dhd)
-    {
-        if(level.isClientSide())
-            return;
-
-        dhd.outputEnergy(null);
-
-        if(level.getGameTime() % 20 == 0) dhd.stargateCache.markDirty();
-    }
-
     @Override
     protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.Provider registries)
     {
@@ -141,6 +134,11 @@ public class CameleonDHDBlockEntity extends CrystalDHDEntity {
     @Override
     protected SoundEvent getPressSound() {
         return SoundInit.CLASSIC_DHD_PRESS.get();
+    }
+
+    @Override
+    protected CameleonBlockEntityDHD fetchDHD() {
+        return new CameleonBlockEntityDHD(this);
     }
 
     @Override
@@ -209,7 +207,7 @@ public class CameleonDHDBlockEntity extends CrystalDHDEntity {
             if(!Symbols.isValid(level.getServer(), symbolInfo().symbols()))
                 symbolInfo().setSymbols(null);
         }
-        else if(stargateCache.isPresent()) // Copy from connected Stargate
+        else if(hasStargate()) // Copy from connected Stargate
             setSymbolsFromStargate();
         else // Generate from Dimension
             setLocalSymbols();
@@ -227,7 +225,6 @@ public class CameleonDHDBlockEntity extends CrystalDHDEntity {
         crystalHandler.setStackInSlot(5, new ItemStack(ItemInit.ENERGY_CRYSTAL.get()));
         crystalHandler.setStackInSlot(7, new ItemStack(ItemInit.TRANSFER_CRYSTAL.get()));
     }
-
 
 
 }

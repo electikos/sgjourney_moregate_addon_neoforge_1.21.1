@@ -165,7 +165,7 @@ public class CameleonDHDBlock extends CrystalDHDBlock {
         ItemStack stack = new ItemStack(ModBlocks.CAMELEON_DHD.get());
         CompoundTag blockEntityTag = new CompoundTag();
 
-        blockEntityTag.putBoolean(AbstractDHDEntity.IS_NEW, true);
+
         blockEntityTag.putByte(StructureGenEntity.GENERATION_STEP, StructureGenEntity.Step.READY.byteValue());
 
         blockEntityTag.putString("id", "moregate:cameleon_dhd");
